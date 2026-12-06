@@ -15,7 +15,7 @@ async function compoundSearch(query) {
       signal: ctl.signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
       body: JSON.stringify({
-        model: process.env.GROQ_SEARCH_MODEL || 'groq/compound-mini',
+        model: process.env.GROQ_SEARCH_MODEL || 'openai/gpt-oss-120b',
         messages: [
           { role: 'system', content: 'Search the web and reply with the current, factual answer in at most 4 short sentences. Include key numbers and dates. No markdown, no links.' },
           { role: 'user', content: query }
