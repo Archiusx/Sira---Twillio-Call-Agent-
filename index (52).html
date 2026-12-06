@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0614">
+<title>Sira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0612;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--txt:#f4f0ff;--mut:rgba(226,214,255,.62);--acc:#7b4dff;--acc2:#b05cff}
+html,body{height:100%;background:#07030f;color:var(--txt);font-family:'Inter',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;justify-content:center;background:radial-gradient(900px 600px at 50% -10%,#3b2a7a55,transparent),#07030f}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:relative;width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;overflow:hidden;
+background:radial-gradient(120% 70% at 50% 0%,#3a2377 0%,#1a0f3a 38%,#0a0612 75%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(min-width:600px){body{align-items:center}#app{height:min(900px,96vh);border-radius:44px;border:1px solid var(--line);box-shadow:0 40px 120px #4a2bb855}}
+header{display:flex;justify-content:space-between;padding:16px 18px 0;z-index:3}
+.ib{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:#e9e0ff;transition:.2s}
+.ib:active{transform:scale(.94)}
+.stage{position:relative;height:196px;flex:none;display:grid;place-items:center;margin-top:-6px}
+.orbwrap{position:relative;width:220px;height:220px;display:grid;place-items:center;transition:transform .12s ease-out;cursor:pointer;
+-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 69%);mask-image:radial-gradient(circle,#000 38%,transparent 69%)}
+.orbwrap img{position:absolute;width:380px;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none;user-select:none}
+.orbwrap.think{animation:spin 6s linear infinite}
+@keyframes spin{to{filter:hue-rotate(40deg) brightness(1.15)}}
+.orbwrap.off{filter:saturate(.25) brightness(.55)}
+.status{position:absolute;bottom:-4px;font-size:12px;color:var(--mut);font-weight:500;letter-spacing:.2px}
+main{flex:1;min-height:0;overflow-y:auto;padding:6px 18px 12px;scrollbar-width:none;display:flex;flex-direction:column}
+main::-webkit-scrollbar{display:none}
+.hello{text-align:center;margin-top:14px}
+.hello h1{font-size:25px;font-weight:600;letter-spacing:-.4px}
+.hello p{margin:10px auto 0;max-width:290px;font-size:13px;line-height:1.5;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.card{text-align:left;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;min-height:104px;transition:.2s;backdrop-filter:blur(14px)}
+.card:active{transform:scale(.97);background:rgba(255,255,255,.09)}
+.card .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#d9c9ff}
+.card .ci svg{width:16px;height:16px}
+.card b{font-size:13.5px;font-weight:600;display:block}
+.card span{font-size:11.5px;color:var(--mut);display:block;margin-top:3px;line-height:1.35}
+.msgs{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:8px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.i{align-self:flex-end;opacity:.55;font-style:italic;background:none;padding:2px 6px}
+.bar{display:flex;align-items:center;gap:9px;padding:10px 14px 14px}
+.bar .ib{width:42px;height:42px;border-radius:50%}
+.field{flex:1;display:flex;align-items:center;height:44px;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:0 6px 0 16px}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:14px}
+.field input::placeholder{color:rgba(226,214,255,.5)}
+.send{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#e9e0ff}
+.send svg{width:16px;height:16px}
+.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6a3df0,#a855f7);box-shadow:0 6px 22px #7b4dff66;transition:.2s}
+.mic.live{box-shadow:0 0 0 6px #7b4dff33,0 0 28px #a855f7aa}
+.ib.on{background:rgba(255,255,255,.16)}
+/* drawer */
+.scrim{position:absolute;inset:0;background:#0008;opacity:0;pointer-events:none;transition:.25s;z-index:8}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:86%;background:#120a26f2;backdrop-filter:blur(24px);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:9;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 24px}
+.drawer.show{transform:none}
+.drawer h3{font-size:12px;font-weight:600;color:var(--mut);margin:22px 0 10px}
+.drawer h2{font-size:20px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;font-size:13px}
+.row .t{flex:1;line-height:1.35}.row small{color:var(--mut);display:block;font-size:11px;margin-top:2px}
+.row .x{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
+.row .x svg{width:13px;height:13px;opacity:0}.row.done .x{background:var(--acc);border-color:var(--acc)}.row.done .x svg{opacity:1}.row.done .t{opacity:.5;text-decoration:line-through}
+.empty{font-size:12.5px;color:var(--mut);padding:2px 2px 6px}
+.bar2{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+select,.btn{width:100%;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:13px;padding:0 10px;margin-bottom:8px}
+select option{background:#1a0f3a}
+.btn{text-align:center}
+/* call overlay */
+.call{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px;background:radial-gradient(100% 70% at 50% 20%,#4b2da0,#0a0612 80%)}
+.call.show{display:flex}
+.call .who{font-size:13px;color:var(--mut)}
+.call h2{font-size:22px;font-weight:600}
+.call p{font-size:16px;line-height:1.5;max-width:300px;margin:6px 0 18px}
+.call .acts{display:flex;gap:10px;width:100%;max-width:320px}
+.call .acts button{flex:1;height:46px;border-radius:23px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.call .acts .pri{background:linear-gradient(135deg,#6a3df0,#a855f7);border:0}
+.toast{position:absolute;left:50%;top:70px;transform:translate(-50%,-20px);background:#1d1240;border:1px solid var(--line);padding:9px 16px;border-radius:14px;font-size:12.5px;opacity:0;transition:.3s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* orb fallback + agent steps */
+.orbwrap .core{position:absolute;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9b6ff,#8a4dff 55%,#2a1a90);box-shadow:0 0 60px 14px #7b4dff88,inset 0 0 22px #fff6;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+.orbwrap img{opacity:0;transition:opacity .4s}.orbwrap img.ok{opacity:1}.orbwrap img.ok~.core,.orbwrap .core.hide{display:none}
+.shim{background:linear-gradient(90deg,rgba(226,214,255,.38) 30%,#fff 50%,rgba(226,214,255,.38) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.5s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.steps{align-self:flex-start;width:94%;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;font-size:13px;animation:in .25s ease}
+.steps .hd{display:flex;align-items:center;gap:8px;padding:10px 13px;width:100%;text-align:left;color:var(--mut)}
+.steps .hd svg{width:15px;height:15px;margin-left:auto;transition:transform .2s}.steps.open .hd svg{transform:rotate(180deg)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);flex:none;box-shadow:0 0 10px var(--acc2)}.dot.live{animation:breathe 1s infinite}
+.steps .bd{display:none;border-top:1px solid var(--line);padding:6px 13px 10px}.steps.open .bd{display:block}
+.st{padding:6px 0}.st b{font-weight:500;display:block}.st small{color:var(--mut);font-size:11.5px}
+.src{display:flex;gap:9px;align-items:center;padding:5px 0;color:var(--txt);text-decoration:none;font-size:12px}
+.src img{width:14px;height:14px;border-radius:4px;opacity:1;position:static;transform:none;width:14px;mix-blend-mode:normal}
+.src span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src em{color:var(--mut);font-style:normal;font-size:11px}
+.vad{position:absolute;bottom:-4px;right:0;left:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="ib" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M9.5 4v16"/></svg></button>
+    <button class="ib" id="clearBtn" aria-label="Clear conversation"><svg viewBox="0 0 24 24"><path d="M19 4.5l-8.6 8.6M9.2 11.9c-2.3.2-3.7 1.9-3.7 4.1 0 1-.6 1.8-1.5 2.2 3.8 1.3 7.700.2 8.700-3.100.2-.7.1-1.400-.3-1.900"/></svg></button>
+  </header>
+
+  <div class="stage">
+    <div class="orbwrap" id="orb" role="button" aria-label="Talk to Sira"><div class="core"></div><img id="orbImg" src="orb.gif" alt="" draggable="false"></div>
+    <div class="status" id="status">Tap the mic to start</div>
+  </div>
+
+  <main id="main">
+    <div class="hello" id="hello">
+      <h1 id="greet">Hi, Piyush</h1>
+      <p>Talk to me naturally. I’ll plan your day, remember what matters, and call you when it’s time.</p>
+      <div class="grid">
+        <button class="card" data-q="Plan my day for me. Ask what I need to get done if you don’t know yet."><div class="ci"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div><b>Plan my day</b><span>Turn what’s on your mind into a schedule</span></div></button>
+        <button class="card" data-q="I want to set a reminder."><div class="ci"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1112 0v6l1.500 2h-15zM10 21h4"/></svg></div><div><b>Set a reminder</b><span>I’ll call you right on time</span></div></button>
+        <button class="card" data-q="What’s on my schedule and task list right now?"><div class="ci"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6l.8.8L7 5M4.500 12l.8.8L7 11M4.500 18l.8.8L7 17"/></svg></div><div><b>My schedule</b><span>What’s coming up today</span></div></button>
+        <button class="card" data-q="Let’s just talk. Ask me how my day is going."><div class="ci"><svg viewBox="0 0 24 24"><path d="M5 12v0M9 8v8M13 5v14M17 9v6M21 12v0"/></svg></div><div><b>Talk freely</b><span>Hands-free, I’ll keep listening</span></div></button>
+      </div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+  </main>
+
+  <div class="bar">
+    <button class="ib" id="pauseBtn" aria-label="Pause listening"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+    <div class="field"><input id="txt" placeholder="Type a message" autocomplete="off"><button class="send" id="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12l14-7-5 14-2.500-5.500z"/></svg></button></div>
+    <button class="mic" id="micBtn" aria-label="Start voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21"/></svg></button>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer">
+    <h2>Sira</h2>
+    <h3>Tasks</h3><div id="dTasks"></div>
+    <h3>Schedule and reminders</h3><div id="dSched"></div>
+    <h3>What I know about you</h3><div id="dFacts"></div>
+    <h3>What I’ve learned (reinforcement)</h3><div id="dRL"></div>
+    <h3>Voice</h3>
+    <select id="voiceSel"></select>
+    <select id="ttsMode"><option value="auto">Natural AI voice, browser as backup</option><option value="browser">Browser voice only</option></select>
+    <select id="langSel"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">Hindi</option></select>
+    <h3>Data</h3>
+    <button class="btn" id="resetBtn">Erase everything Sira has learned</button>
+  </aside>
+
+  <div class="call" id="call">
+    <div class="who">Sira is calling</div>
+    <h2 id="callName">Reminder</h2>
+    <p id="callText"></p>
+    <div class="acts"><button id="cSnooze">Snooze 10 min</button><button class="pri" id="cDone">Done</button></div>
+    <button class="btn" id="cClose" style="max-width:320px;margin-top:6px">Dismiss</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const load=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return d}};
+const S=load('sira.v1',{tasks:[],reminders:[],events:[],facts:[],chat:[],rl:{style:{},lead:{},hour:{}},settings:{name:'Piyush',voice:'',tts:'auto',lang:'en-IN'}});
+const save=()=>{try{localStorage.setItem('sira.v1',JSON.stringify(S))}catch(e){}};
+const ICON_CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+
+/* ---------- Reinforcement learning (epsilon-greedy bandits) ---------- */
+const STYLES={
+ concise:'Be very brief: one or two short sentences.',
+ warm:'Be warm and encouraging, like a close friend. Two or three sentences.',
+ coach:'Be a motivating coach: energetic, action-oriented, gently pushy about priorities. Two or three sentences.',
+ playful:'Be light, witty and a little playful, but still useful. Two sentences.',
+ calm:'Be calm, grounded and reassuring. Two or three sentences.'
+};
+const LEADS=[0,5,10,15];
+const arm=(grp,k)=>S.rl[grp][k]||(S.rl[grp][k]={q:.5,n:0});
+const pick=(grp,keys,eps=.15)=>{keys.forEach(k=>arm(grp,k));if(Math.random()<eps)return keys[Math.floor(Math.random()*keys.length)];return keys.reduce((b,k)=>S.rl[grp][k].q>S.rl[grp][b].q?k:b,keys[0])};
+const reward=(grp,k,r)=>{const a=arm(grp,k);a.n++;a.q+=Math.max(1/a.n,.08)*(r-a.q);save()};
+const best=(grp)=>{const e=Object.entries(S.rl[grp]);return e.length?e.sort((a,b)=>b[1].q-a[1].q)[0][0]:null};
+
+/* ---------- State ---------- */
+let live=false,paused=false,speaking=false,thinking=false,rec=null,ctrl=null,speakId=0,lastArm=null,lastSpeakStart=0,spokenNorm='',lastAct=Date.now(),callCtx=null,remoteOK=S.settings.tts==='auto',curAudio=null,interimEl=null,earlyCut=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u0900-\u097f ]/g,' ').replace(/\s+/g,' ').trim();
+
+
+/* ---------- orb image loader ---------- */
+(function(){const im=$('orbImg');const srcs=['orb.gif','Project-assets/orb.gif','https://raw.githubusercontent.com/Archiusx/Sira---Twillio-Call-Agent-/main/Project-assets/orb.gif','https://raw.githubusercontent.com/Archiusx/Sira---Twillio-Call-Agent-/master/Project-assets/orb.gif'];let i=0;
+ im.onload=()=>im.classList.add('ok');im.onerror=()=>{i++;if(i<srcs.length)im.src=srcs[i]};im.src=srcs[0]})();
+
+/* ---------- Agent steps UI ---------- */
+const CHEV='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+function addThinking(){
+ $('hello').style.display='none';
+ const d=document.createElement('div');d.className='steps';
+ d.innerHTML='<div class="hd"><span class="dot live"></span><span class="shim">Thinking…</span></div>';
+ $('msgs').appendChild(d);$('main').scrollTop=$('main').scrollHeight;
+ const labels=['Thinking…','Working it out…'];let k=0;d._t=setInterval(()=>{const e=d.querySelector('.shim');if(e)e.textContent=labels[++k%labels.length]},2200);
+ return d;
+}
+function removeThinking(d){if(d){clearInterval(d._t);d.remove()}}
+function renderSteps(steps){
+ if(!steps||!steps.length)return;
+ const d=document.createElement('div');d.className='steps';
+ const title=steps.length===1?steps[0].label:steps.length+' steps';
+ const body=steps.map(s=>`<div class="st"><b>${esc(s.label)}</b>${s.detail?`<small>${esc(s.detail)}</small>`:''}${(s.sources||[]).map(x=>{let h='';try{h=new URL(x.url).hostname.replace(/^www\./,'')}catch(e){}return `<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?sz=32&domain=${esc(h)}" alt=""><span>${esc(x.title)}</span><em>${esc(h)}</em></a>`}).join('')}</div>`).join('');
+ d.innerHTML=`<button class="hd"><span class="dot"></span><span>${esc(title)}</span>${CHEV}</button><div class="bd">${body}</div>`;
+ d.querySelector('.hd').onclick=()=>d.classList.toggle('open');
+ $('msgs').appendChild(d);$('main').scrollTop=$('main').scrollHeight;
+}
+
+/* ---------- Clean mic: noise suppression + adaptive noise gate ---------- */
+let micStream=null,micCtx=null,analyser=null,micLevel=0,noiseFloor=.01,lastVoice=0;
+async function startMic(){
+ const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ s.getTracks().forEach(t=>t.stop()); // release so the recogniser can own the mic
+ return true;
+}
+function stopMic(){return;if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}if(micCtx){try{micCtx.close()}catch(e){}micCtx=null}analyser=null}
+const hasVoice=()=>!analyser||Date.now()-lastVoice<2500;
+
+/* ---------- UI helpers ---------- */
+const orb=$('orb'),statusEl=$('status');
+function setState(s){
+ orb.classList.toggle('think',s==='thinking');orb.classList.toggle('off',s==='paused'||s==='idle');
+ statusEl.textContent={idle:'Tap the mic to start',listening:'Listening',thinking:'Thinking',speaking:'Speaking',paused:'Paused. Tap to resume'}[s]||'';
+ $('micBtn').classList.toggle('live',live&&!paused);
+ $('pauseBtn').classList.toggle('on',paused);
+ $('pauseBtn').innerHTML=paused?'<svg viewBox="0 0 24 24"><path d="M7 4.500l12 7.500-12 7.500z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>';
+ cur=s;
+}
+let cur='idle';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+function addMsg(role,text){
+ $('hello').style.display='none';
+ const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');d.textContent=text;$('msgs').appendChild(d);
+ $('main').scrollTop=$('main').scrollHeight;return d;
+}
+function showInterim(t){
+ if(!t){interimEl&&interimEl.remove();interimEl=null;$('txt').value='';return}
+ $('txt').value=t;
+ $('hello').style.display='none';
+ if(!interimEl){interimEl=document.createElement('div');interimEl.className='m i';$('msgs').appendChild(interimEl)}
+ interimEl.textContent=t;$('main').scrollTop=$('main').scrollHeight;
+}
+(function pulse(){
+ const t=performance.now()/1000;let s=1;
+ if(cur==='speaking')s=1.04+.07*Math.abs(Math.sin(t*7.3)*Math.sin(t*2.9+1));
+ else if(cur==='listening'){const v=Math.max(0,micLevel-noiseFloor)*9;s=1+.02*Math.sin(t*2)+Math.min(.09,v);}
+ else if(cur==='thinking')s=1+.015*Math.sin(t*5);
+ orb.style.transform='scale('+s.toFixed(3)+')';
+ requestAnimationFrame(pulse);
+})();
+
+/* ---------- Voice output ---------- */
+let voices=[];
+function loadVoices(){
+ voices=speechSynthesis.getVoices();const sel=$('voiceSel');sel.innerHTML='';
+ voices.filter(v=>/^(en|hi)/i.test(v.lang)).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+ sel.value=chooseVoice()?.name||'';
+}
+function chooseVoice(){
+ const byName=voices.find(v=>v.name===S.settings.voice);if(byName)return byName;
+ const prefs=[/Microsoft (Aria|Jenny|Sonia|Neerja).*Online/i,/Google UK English Female/i,/Samantha|Ava|Serena|Karen/i,/Neerja|Heera|Veena/i,/female/i];
+ for(const p of prefs){const v=voices.find(v=>p.test(v.name)&&/^en/i.test(v.lang));if(v)return v}
+ return voices.find(v=>/^en/i.test(v.lang))||voices[0];
+}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices()}
+const clean=t=>t.replace(/[\p{Extended_Pictographic}\u200d\ufe0f*_#`]/gu,'').replace(/\s+/g,' ').trim();
+function chunks(t){
+ const out=[];let cur='';
+ t.split(/(?<=[.!?])\s+/).forEach(s=>{if((cur+' '+s).length>185&&cur){out.push(cur);cur=s}else cur=(cur+' '+s).trim()});
+ if(cur)out.push(cur);return out.flatMap(c=>c.length>195?c.match(/.{1,190}(\s|$)/g):[c]);
+}
+async function remoteAudio(text){
+ const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+ if(!r.ok)throw new Error('tts '+r.status);return URL.createObjectURL(await r.blob());
+}
+function playUrl(url,id){return new Promise((res,rej)=>{const a=new Audio(url);curAudio=a;a.onended=()=>res();a.onerror=()=>rej();a.play().catch(rej);a._stop=()=>res()})}
+function synth(text,id){return new Promise(res=>{
+ const u=new SpeechSynthesisUtterance(text);const v=chooseVoice();if(v){u.voice=v;u.lang=v.lang}
+ u.rate=1.04;u.pitch=1.05;u.onend=res;u.onerror=res;speechSynthesis.speak(u);
+})}
+async function speak(raw){
+ const text=clean(raw);if(!text)return;
+ const id=++speakId;stopSpeech(true);speaking=true;earlyCut=false;lastSpeakStart=Date.now();spokenNorm=norm(text);stopRec();setState('speaking');
+ const parts=chunks(text);
+ const pre=remoteOK?parts.map(p=>remoteAudio(p).catch(()=>{remoteOK=false;return null})):null;
+ for(let i=0;i<parts.length;i++){
+  if(id!==speakId)return;
+  let url=pre?await pre[i]:null;
+  if(id!==speakId)return;
+  try{ if(url)await playUrl(url,id); else await synth(parts[i],id) }catch(e){await synth(parts[i],id)}
+ }
+ if(id===speakId){speaking=false;lastAct=Date.now();setState(paused?'paused':live?'listening':'idle');setTimeout(startRec,250)}
+}
+function stopSpeech(silent){
+ speakId+= silent?0:1;
+ try{speechSynthesis.cancel()}catch(e){}
+ if(curAudio){try{curAudio.pause();curAudio._stop&&curAudio._stop()}catch(e){}curAudio=null}
+ if(!silent){speaking=false}
+}
+function interrupt(){
+ if(!speaking)return;
+ if(Date.now()-lastSpeakStart<2500)earlyCut=true;
+ stopSpeech();setState(live&&!paused?'listening':'idle');setTimeout(startRec,200);
+}
+
+/* ---------- Voice input (continuous, interruptible) ---------- */
+let silT=null,lastSent='',lastSentAt=0,errCount=0;
+function startRec(){
+ if(!SR||rec||!live||paused||speaking)return;
+ const r=new SR();rec=r;r.lang=S.settings.lang;r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+ r.onresult=e=>{
+  let interim='',fin='';
+  for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+' ';else interim+=x[0].transcript+' '}
+  fin=fin.trim();interim=interim.trim();lastAct=Date.now();errCount=0;
+  if(fin){clearTimeout(silT);submitVoice(fin);return}
+  if(interim){showInterim(interim);clearTimeout(silT);silT=setTimeout(()=>{const x=$('txt').value.trim();if(x)submitVoice(x)},1100)}
+ };
+ r.onerror=e=>{
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'){live=false;setState('idle');toast('Allow microphone access to talk')}
+  else if(e.error==='network'){toast('Speech service unreachable. Check your internet')}
+  else if(e.error==='audio-capture'){toast('No microphone found')}
+  errCount++;
+ };
+ r.onend=()=>{if(rec===r)rec=null;if(live&&!paused&&!speaking)setTimeout(startRec,Math.min(250+errCount*400,3000))};
+ try{r.start()}catch(e){rec=null;setTimeout(startRec,600)}
+}
+function stopRec(){clearTimeout(silT);const r=rec;rec=null;if(r){r.onend=null;r.onresult=null;try{r.abort()}catch(e){}}}
+function submitVoice(t){
+ t=(t||'').trim();if(!t)return;
+ if(t===lastSent&&Date.now()-lastSentAt<2500)return;
+ lastSent=t;lastSentAt=Date.now();
+ stopRec();showInterim('');onUser(t);
+ setTimeout(startRec,350);
+}
+setInterval(()=>{if(live&&!paused&&!speaking&&!rec)startRec()},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live&&!paused&&!rec)startRec()});
+async function goLive(){
+ if(!SR){toast('Voice input needs Chrome, Edge or Safari. Typing works everywhere.');return}
+ try{await startMic()}catch(e){toast('Microphone permission is blocked');return}
+ live=true;paused=false;lastAct=Date.now();setState('listening');startRec();
+ if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
+}
+function setPaused(p){
+ paused=p;if(p){stopRec();interrupt();setState('paused')}else{if(!live)return goLive();setState('listening');startRec()}
+}
+$('micBtn').onclick=()=>{ if(live&&!paused){live=false;stopRec();stopMic();interrupt();setState('idle')}else{paused=false;goLive()} };
+$('pauseBtn').onclick=()=>{ if(!live&&!paused){goLive();return} setPaused(!paused) };
+orb.onclick=()=>{ if(paused)setPaused(false); else if(!live)goLive(); else interrupt() };
+setInterval(()=>{ if(live&&!paused&&!speaking&&!thinking&&!callCtx&&Date.now()-lastAct>150000){setPaused(true);toast('Paused after 2 minutes of silence')} },5000);
+
+/* ---------- Reward from user feedback ---------- */
+function feedbackReward(low){
+ if(!lastArm)return;
+ let r=.6;
+ if(earlyCut){r=.2;earlyCut=false}
+ if(/\b(thanks|thank you|perfect|great|awesome|nice|love it|good job|exactly|amazing)\b/.test(low))r=1;
+ if(/\b(too long|shorter|too much|annoying|wrong|not what i|stop talking|be brief|shut up)\b/.test(low))r=0;
+ if(/\b(too short|more detail|explain more|elaborate)\b/.test(low))r=.3;
+ reward('style',lastArm,r);
+}
+
+/* ---------- Brain ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmt=ts=>new Date(ts).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function sys(style){
+ const now=new Date();
+ const ctx={now:localISO(now)+' ('+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][now.getDay()]+')',
+  tasks:S.tasks.filter(t=>!t.done).map(t=>({text:t.text,due:t.due})),
+  reminders:S.reminders.filter(r=>!r.fired).map(r=>({text:r.text,at:localISO(new Date(r.at))})),
+  events:S.events.map(e=>({title:e.title,time:e.time,date:e.date,days:e.days})),
+  facts:S.facts.slice(-30),
+  learned:{bestReminderLeadMinutes:best('lead'),goodHours:Object.entries(S.rl.hour).filter(([h,v])=>v.n>2&&v.ok/v.n>.6).map(([h])=>h)}};
+ return `You are Sira, ${S.settings.name}'s personal voice assistant and close companion. You are being spoken aloud, so talk like a real person: contractions, natural rhythm, no markdown, no lists, no emoji, never read out ISO timestamps (say "tomorrow at 6 PM"). ${STYLES[style]} Ask at most one question at a time. Use his name only occasionally. If a time is ambiguous, ask. Resolve relative times from "now".
+You can change his data using actions. Reply ONLY with JSON: {"reply":"what you say aloud","actions":[...]}.
+Actions: {"type":"add_task","text":"","due":"YYYY-MM-DDTHH:mm or null"} | {"type":"complete_task","text":""} | {"type":"add_reminder","text":"","time":"YYYY-MM-DDTHH:mm"} | {"type":"add_event","title":"","time":"HH:mm","date":"YYYY-MM-DD or null","days":[0-6 or null]} | {"type":"remember","text":"durable fact or habit about him"} | {"type":"delete","text":"matching task, reminder or event"}.
+Use remember for stable preferences, routines, people, goals he tells you. Use "days" for repeating events (0=Sunday). Only claim you did something if you included its action.
+Current data: ${JSON.stringify(ctx)}`;
+}
+function apply(a){
+ const m=(arr,key,q)=>{q=norm(q||'');return arr.find(x=>norm(x[key]).includes(q)||q.includes(norm(x[key])))};
+ try{switch(a.type){
+  case'add_task':S.tasks.push({id:uid(),text:a.text,due:a.due||null,done:false});break;
+  case'complete_task':{const t=m(S.tasks.filter(t=>!t.done),'text',a.text);if(t){t.done=true;if(callCtx&&callCtx.kind==='task')ackCall(1)}break}
+  case'add_reminder':{const at=+new Date(a.time);if(at)S.reminders.push({id:uid(),text:a.text,at,fired:false});break}
+  case'add_event':S.events.push({id:uid(),title:a.title,time:a.time,date:a.date||null,days:Array.isArray(a.days)?a.days:null,last:''});break;
+  case'remember':if(a.text&&!S.facts.includes(a.text))S.facts.push(a.text);break;
+  case'delete':{let x=m(S.tasks,'text',a.text);if(x){S.tasks=S.tasks.filter(t=>t!==x);break}
+   x=m(S.reminders,'text',a.text);if(x){S.reminders=S.reminders.filter(t=>t!==x);break}
+   x=m(S.events,'title',a.text);if(x)S.events=S.events.filter(t=>t!==x);break}
+ }}catch(e){}
+}
+async function think(text,extra){
+ thinking=true;setState('thinking');removeThinking(think.el);think.el=addThinking();
+ if(ctrl)ctrl.abort();ctrl=new AbortController();
+ const style=pick('style',Object.keys(STYLES));lastArm=style;
+ S.chat.push({role:'user',content:text});S.chat=S.chat.slice(-14);
+ const msgs=[{role:'system',content:sys(style)+(extra?'\n'+extra:'')},...S.chat];
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs}),signal:ctrl.signal});
+  const j=await r.json();
+  if(!r.ok)throw new Error(j.error?.message||j.error||'Request failed');
+  let out;try{out=JSON.parse(j.choices[0].message.content)}catch(e){out={reply:j.choices[0].message.content,actions:[]}}
+  (out.actions||[]).forEach(apply);
+  const reply=clean(out.reply||'');
+  S.chat.push({role:'assistant',content:reply});save();renderDrawer();
+  thinking=false;removeThinking(think.el);renderSteps(j.steps);addMsg('a',reply);speak(reply);
+ }catch(e){
+  thinking=false;if(e.name==='AbortError')return;removeThinking(think.el);
+  S.chat.pop();setState(live&&!paused?'listening':'idle');
+  const m=addMsg('a','I couldn’t reach my brain. '+(e.message||'')+' Check that GROQ_API_KEY is set in Vercel and redeploy.');
+ }
+}
+let pending='';
+function onUser(t){
+ lastAct=Date.now();const low=t.toLowerCase();
+ 
+ if(/^(hey )?(sira )?(pause|stop listening|go to sleep|mute)\b/.test(low)){addMsg('user',t);setPaused(true);return}
+ interrupt();feedbackReward(low);
+ if(callCtx&&handleCall(low,t))return;
+ if(thinking&&ctrl){ctrl.abort();thinking=false;t=pending+' '+t}
+ pending=t;addMsg('user',t);think(t);
+}
+function typed(t){t=t.trim();if(!t)return;if(t===lastSent&&Date.now()-lastSentAt<2500)return;lastSent=t;lastSentAt=Date.now();clearTimeout(silT);showInterim('');$('txt').value='';if(live&&!paused&&rec){stopRec();setTimeout(startRec,150)}lastAct=Date.now();interrupt();pending=t;if(callCtx&&handleCall(t.toLowerCase(),t))return;if(thinking&&ctrl){ctrl.abort();thinking=false;removeThinking(think.el)}addMsg('user',t);think(t)}
+$('sendBtn').onclick=()=>typed($('txt').value||(interimEl?interimEl.textContent:''));
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter')typed($('txt').value)});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>typed(c.dataset.q));
+$('clearBtn').onclick=()=>{S.chat=[];save();$('msgs').innerHTML='';$('hello').style.display='';interrupt();toast('Conversation cleared')};
+
+/* ---------- Reminders that call you ---------- */
+function ring(){
+ try{const c=new (window.AudioContext||window.webkitAudioContext)();
+  [0,.5,1.4,1.9].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=d%1.4?660:880;o.connect(g);g.connect(c.destination);
+   g.gain.setValueAtTime(0,c.currentTime+d);g.gain.linearRampToValueAtTime(.18,c.currentTime+d+.03);g.gain.linearRampToValueAtTime(0,c.currentTime+d+.4);o.start(c.currentTime+d);o.stop(c.currentTime+d+.45)});
+  return new Promise(r=>setTimeout(r,2400))}catch(e){return Promise.resolve()}
+}
+async function fire(kind,id,text,lead){
+ if(callCtx)return false;
+ callCtx={kind,id,text,lead,start:Date.now(),acked:false};
+ $('callName').textContent=kind==='event'?'Upcoming':'Reminder';$('callText').textContent=text;$('call').classList.add('show');
+ if('Notification'in window&&Notification.permission==='granted'){try{new Notification('Sira',{body:text})}catch(e){}}
+ if(!live){live=true;paused=false;startRec()}else if(paused)setPaused(false);
+ await ring();
+ if(!callCtx)return true;
+ const hi=['Hey','Hi','Quick one,'][Math.floor(Math.random()*3)];
+ speak(`${hi} ${S.settings.name}. ${kind==='event'?`${text} is coming up.`:`Reminder: ${text}.`} Want me to mark it done, or snooze it?`);
+ setTimeout(()=>{if(callCtx&&callCtx.id===id&&!callCtx.acked)ackCall(0)},60000);
+ return true;
+}
+function ackCall(r){
+ if(!callCtx)return;const c=callCtx;c.acked=true;
+ if(c.kind==='event'||c.kind==='reminder')reward('lead',String(c.lead||0),r);
+ const h=String(new Date().getHours());const o=S.rl.hour[h]||(S.rl.hour[h]={ok:0,n:0});o.n++;if(r>=.8)o.ok++;
+ callCtx=null;$('call').classList.remove('show');save();renderDrawer();
+}
+function snooze(min){
+ if(!callCtx)return;S.reminders.push({id:uid(),text:callCtx.text,at:Date.now()+min*60000,fired:false});ackCall(.2);
+}
+function handleCall(low,raw){
+ if(/\b(done|finished|completed|did it|already did|got it|ok thanks|okay thanks)\b/.test(low)){
+  const c=callCtx;if(c.kind==='task'){const t=S.tasks.find(t=>t.id===c.id);if(t)t.done=true}
+  ackCall(1);addMsg('user',raw);const m='Nice, marked it done.';addMsg('a',m);speak(m);return true}
+ const sn=low.match(/\b(snooze|later|remind me (again )?in|in)\b.*?(\d+)?\s*(minute|min|hour)?/);
+ if(/\b(snooze|remind me (again )?in|not now|later)\b/.test(low)){
+  let n=10;const mm=low.match(/(\d+)\s*(minute|min|hour|hr)/);if(mm)n=+mm[1]*(/h/.test(mm[2])?60:1);
+  addMsg('user',raw);snooze(n);const m=`Okay, I’ll call you again in ${n} minutes.`;addMsg('a',m);speak(m);return true}
+ if(/\b(dismiss|cancel|skip|ignore)\b/.test(low)){ackCall(.1);addMsg('user',raw);speak('Alright, dismissed.');return true}
+ return false;
+}
+$('cDone').onclick=()=>{if(callCtx){const t=S.tasks.find(t=>t.id===callCtx.id);if(t)t.done=true}ackCall(1);interrupt();toast('Marked done')};
+$('cSnooze').onclick=()=>{snooze(10);interrupt();toast('Snoozed for 10 minutes')};
+$('cClose').onclick=()=>{ackCall(.1);interrupt()};
+let evBusy=false;
+function tick(){
+ if(callCtx||evBusy)return;const now=Date.now(),d=new Date(),today=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const r=S.reminders.find(r=>!r.fired&&r.at<=now&&now-r.at<3600000);
+ if(r){r.fired=true;save();fire('reminder',r.id,r.text,0);return}
+ S.reminders.forEach(r=>{if(!r.fired&&now-r.at>=3600000)r.fired=true});
+ for(const e of S.events){
+  const applies=e.date?e.date===today:e.days?e.days.includes(d.getDay()):true;if(!applies||e.last===today)continue;
+  const [h,m]=(e.time||'0:0').split(':').map(Number);const start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime();
+  if(!e.lead&&e.lead!==0)e.lead=+pick('lead',LEADS.map(String),.2);
+  const at=start-e.lead*60000;
+  if(now>=at&&now<start+600000){e.last=today;const lead=e.lead;e.lead=undefined;save();fire('event',e.id,e.title+(lead?` at ${e.time}`:''),lead);return}
+ }
+}
+setInterval(tick,5000);
+
+/* ---------- Drawer ---------- */
+function renderDrawer(){
+ const row=(t,s,done,id,kind)=>`<div class="row ${done?'done':''}" ${kind?`data-k="${kind}" data-id="${id}"`:''}>${kind?`<div class="x">${ICON_CHECK}</div>`:''}<div class="t">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</div></div>`;
+ $('dTasks').innerHTML=S.tasks.length?S.tasks.slice(-20).map(t=>row(t.text,t.due?fmt(t.due):'',t.done,t.id,'task')).join(''):'<div class="empty">Nothing yet. Just tell me what you need to do.</div>';
+ const ev=S.events.map(e=>row(e.title,(e.days?'Repeats ':e.date?e.date+' ':'Daily ')+e.time)).join('');
+ const rm=S.reminders.filter(r=>!r.fired).map(r=>row(r.text,fmt(r.at))).join('');
+ $('dSched').innerHTML=(ev+rm)||'<div class="empty">No schedule yet.</div>';
+ $('dFacts').innerHTML=S.facts.length?S.facts.slice(-12).map(f=>row(f)).join(''):'<div class="empty">I’ll remember habits and preferences as you share them.</div>';
+ const st=Object.entries(S.rl.style).filter(([k,v])=>v.n>0).sort((a,b)=>b[1].q-a[1].q);
+ const bar=(n,q,c)=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span>${n}</span><small style="margin:0">${Math.round(q*100)}% · ${c} tries</small></div><div class="bar2"><i style="width:${Math.round(q*100)}%"></i></div></div>`;
+ const ld=Object.entries(S.rl.lead).filter(([k,v])=>v.n>0).sort((a,b)=>b[1].q-a[1].q);
+ $('dRL').innerHTML=(st.length?'<div class="empty">How you like me to talk</div>'+st.map(([k,v])=>bar(k,v.q,v.n)).join(''):'<div class="empty">Still learning your style. Keep talking and I’ll adapt.</div>')+(ld.length?'<div class="empty" style="margin-top:8px">Best warning before events</div>'+ld.map(([k,v])=>bar(k+' min',v.q,v.n)).join(''):'');
+ $('dTasks').querySelectorAll('[data-k=task]').forEach(el=>el.onclick=()=>{const t=S.tasks.find(t=>t.id===el.dataset.id);if(t){t.done=!t.done;if(t.done)reward('lead','0',.6);save();renderDrawer()}});
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const drawer=(o)=>{$('drawer').classList.toggle('show',o);$('scrim').classList.toggle('show',o);if(o)renderDrawer()};
+$('menuBtn').onclick=()=>drawer(true);$('scrim').onclick=()=>drawer(false);
+$('voiceSel').onchange=e=>{S.settings.voice=e.target.value;save();const u=new SpeechSynthesisUtterance('Hi, this is how I sound.');u.voice=chooseVoice();speechSynthesis.speak(u)};
+$('ttsMode').value=S.settings.tts;$('ttsMode').onchange=e=>{S.settings.tts=e.target.value;remoteOK=e.target.value==='auto';save()};
+$('langSel').value=S.settings.lang;$('langSel').onchange=e=>{S.settings.lang=e.target.value;save();if(rec){stopRec();startRec()}};
+$('resetBtn').onclick=()=>{if(confirm('Erase all tasks, schedule, memory and learning?')){localStorage.removeItem('sira.v1');location.reload()}};
+$('greet').textContent='Hi, '+S.settings.name;
+S.chat.slice(-6).forEach(m=>addMsg(m.role==='user'?'user':'a',m.content));
+setState('idle');renderDrawer();
+})();
+</script>
+</body>
+</html>
