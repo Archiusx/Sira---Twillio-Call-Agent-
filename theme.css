@@ -1,0 +1,29 @@
+/* Polish for both themes */
+.viz{width:100%;padding:16px;border-radius:18px;font-size:14px;line-height:1.5}
+.msgs{gap:12px}
+.m{padding:11px 15px;font-size:14.5px;line-height:1.55}
+.stage{transition:height .3s}
+#app.mini .stage{height:76px}
+#app.mini .orbwrap{zoom:.3}
+#app.mini .status{bottom:0}
+#themeBtn{margin-left:auto;margin-right:8px}
+
+/* Light: white + purple */
+:root[data-theme=light]{--bg:#fff;--card:#fff;--line:#e9e5f5;--txt:#17122b;--mut:#6d6786;--acc:#6d3cf5;--acc2:#8b5cf6}
+[data-theme=light] body,[data-theme=light] html{background:#f5f3fb;color:var(--txt)}
+[data-theme=light] #app,[data-theme=light] .call{background:#fff}
+[data-theme=light] header{border-bottom:1px solid var(--line);padding-bottom:12px}
+[data-theme=light] .drawer{background:#fff!important}
+[data-theme=light] .toast,[data-theme=light] select option{background:#fff;color:var(--txt)}
+[data-theme=light] :is(.ib,.send,.card .ci){color:var(--acc);background:#f4f1fe}
+[data-theme=light] .m.u{color:#fff}
+[data-theme=light] .m.a{background:#f7f6fb}
+[data-theme=light] :is(.viz,.card,.field){box-shadow:0 2px 14px #3b1d8a0f}
+[data-theme=light] .viz h4{color:var(--txt)}
+[data-theme=light] .mic{color:#fff}
+[data-theme=light] .field input::placeholder{color:#9690ad}
+[data-theme=light] .ck i,[data-theme=light] .row .x{border-color:#bdb5d6}
+[data-theme=light] .shim{background:none;color:var(--mut)}
+/* the orb GIF only blends on dark, so light mode uses the CSS orb */
+[data-theme=light] .orbwrap img{display:none}
+[data-theme=light] .orbwrap .core{display:block!important;box-shadow:0 12px 40px #7c4dff55,inset 0 0 22px #fff8;background:radial-gradient(circle at 35% 30%,#fff,#b794ff 45%,#6d3cf5)}
