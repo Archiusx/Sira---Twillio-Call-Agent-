@@ -1,0 +1,52 @@
+#app>header{align-items:center;gap:2px;padding:12px 10px;border-bottom:1px solid var(--line)}
+#app>header .ib{background:none;border:0;width:38px;height:38px;border-radius:50%;color:var(--txt)}
+#app>header svg{width:22px;height:22px}
+.title{flex:1;min-width:0;margin-left:8px;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.mini .stage{display:none}
+main{padding:16px}
+.msgs{gap:16px}
+.m{position:relative;font-size:15px;line-height:1.5;padding:12px 16px;border-radius:20px;margin-bottom:28px;overflow:visible}
+.m.u{margin-right:44px;max-width:78%;border-bottom-right-radius:6px}
+.m.a{margin-left:44px;max-width:calc(100% - 44px);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.a::before{content:'S';position:absolute;left:-44px;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--txt);color:var(--bg);font-weight:700}
+.avatar{position:absolute;right:-44px;bottom:-34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--txt);color:var(--bg)}
+.meta{position:absolute;top:calc(100% + 6px);right:4px;display:flex;gap:10px;align-items:center;white-space:nowrap;font:12px Inter,sans-serif;color:var(--mut)}
+.meta svg{width:15px;height:15px}
+.viz{margin-left:44px;width:calc(100% - 44px);padding:16px;border-radius:20px}
+.wmenu{position:absolute;top:60px;right:60px;z-index:12;display:none;flex-direction:column;min-width:220px;padding:8px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 40px #0002}
+.wmenu.show{display:flex}
+.wmenu button{display:flex;gap:12px;align-items:center;padding:11px 12px;text-align:left}
+.widget{position:absolute;top:90px;left:24px;width:270px;z-index:7;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 40px #0002;overflow:hidden}
+.widget>header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:move;touch-action:none}
+.widget>header button{margin-left:auto;font-size:20px}
+.widget>div{padding:14px}
+.widget :is(input,textarea){width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+.widget textarea{min-height:130px}
+.widget.sticky{background:#fff3a8;color:#222}
+.task{padding:8px 0;cursor:pointer}
+.big{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.calh{display:flex;justify-content:space-between}.calh button{padding:0 8px;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px;font-size:13px}
+.cal i{font-style:normal;padding:5px 0;border-radius:8px}.cal .today{background:var(--txt);color:var(--bg)}
+.pill{margin:8px 8px 0 0;padding:8px 18px;border-radius:20px;background:var(--txt);color:var(--bg)}
+.timer{text-align:center}
+.dial{position:relative;width:180px;height:180px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(#1d212b 62%,transparent 63%),conic-gradient(#7c8cff var(--p,0deg),#3a3d45 0);box-shadow:0 14px 34px #0005}
+.dial i{position:absolute;left:89px;top:22px;width:3px;height:68px;background:#ff6b6b;transform-origin:bottom}
+
+:root[data-theme=light]{--bg:#fff;--card:#fff;--line:#e9e9ee;--txt:#0c0c0e;--mut:#77777f}
+[data-theme=light] body,[data-theme=light] #app,[data-theme=light] .call{background:#fff;color:var(--txt)}
+[data-theme=light] .drawer{background:#fff!important}
+[data-theme=light] .toast,[data-theme=light] select option{background:#fff;color:var(--txt)}
+[data-theme=light] :is(.ib,.send,.card .ci){color:var(--txt);background:#f4f4f6}
+[data-theme=light] .m.u{background:#000;color:#fff}
+[data-theme=light] .field{background:#fafafa;height:52px;border-radius:28px}
+[data-theme=light] .send{background:#000;color:#fff;width:40px;height:40px}
+[data-theme=light] .mic{background:#000;color:#fff;box-shadow:none}
+[data-theme=light] .field input::placeholder{color:#888}
+[data-theme=light] .viz h4{color:var(--txt)}
+[data-theme=light] .ck i,[data-theme=light] .row .x{border-color:#bbb}
+[data-theme=light] .shim{background:none;color:var(--mut)}
+[data-theme=light] .orbwrap img{display:none}
+[data-theme=light] .orbwrap .core{display:block!important}
+.bar{flex-wrap:wrap;border-top:1px solid var(--line)}
+.bar::after{content:'Sira can make mistakes. Please verify important information.';width:100%;text-align:center;font-size:11px;color:var(--mut)}
